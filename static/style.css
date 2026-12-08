@@ -65,11 +65,17 @@ table{
     border-collapse: collapse;
     margin-top: 10px;
     background: white;
+
+}
+
+th{
+    background: #2c3e50;
+    color: white;
     padding: 10px;
     text-align: left;
 }
 
-td, th{
+td{
     padding: 8px 10px;
     border-bottom: 1px solid #ddd;
 }
