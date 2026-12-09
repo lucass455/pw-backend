@@ -1,34 +1,49 @@
 {% extends "base.html" %}
 
-{% block titulo %}Cadastro{% endblock %}
+{% block titulo %}Adicionar Game{% endblock %}
 
 {% block conteudo %}
-    <h1>Cadastro de alunos</h1>
+    <h1>Adicionar Novo Game</h1>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
 
     <form method="POST" action="/cadastro" class="formulario">
         <div class="campo">
-            <label for="nome">Nome Completo:</label>
+            <label for="nome">Nome do Game:</label>
+            
+            <input type="text" name="nome" id="nome" placeholder="Ex: Hollow knight, Hollow knight silksong..">
+        </div>
+        <br>
+        <div class="campo">
+            <label for="genero">Gênero</label>
+            <select name="genero" id="genero">
+                <option value="FPS / TIRO">FPS / TIRO</option>
+                <option value="RPG / Mundo Aberto">RPG / Mundo Aberto</option>
+                <option value="Ação / Aventura">Ação / Aventura</option>
+                <option value="Esportes / Corrida">Esportes / Corrida</option>
+                <option value="Sandbox / Sobrevivência">Sandbox / Sobrevivência</option>
+                <option value="MOBA / Estratégia">MOBA / Estratégia</option>
+            </select>
             <br><br>
-            <input type="text" name="nome" id="nome" required placeholder="Seu nome">
         </div>
         <div class="campo">
-            <label for="email">Email:</label>
-            <br><br>
-            <input type="email" name="email" id="email" required placeholder="email@..">
-        </div>
-        <div class="campo">
-            <label for="idade">Idade</label>
-            <br><br>
-            <input type="number" name="idade" id="idade" required min="14" max="99">
-        </div>
-        <div class="campo">
-            <label for="curso">Curso</label>
-            <select name="curso" id="curso">
-                <option value="web">Programação Web</option>
-                <option value="ia">Inteligência Artificial</option>
-                <option value="design">Design</option>
+            <label for="plataforma">plataforma</label>
+            <select name="plataforma" id="plataforma">
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo Switch">Nintendo Switch</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Multiplataforma">Multiplataforma</option>
             </select>
         </div>
-        <button type="submit" class="btn-enviar">Cadastrar</button>
+        <br>
+        <div class="campo">
+            <label for="nota">Nota (0 a 10):</label>
+            <input type="number" name="nota" id="nota" step="any" min="0" max="10" placeholder="Ex: 9.5" required>
+        </div>
+        <button type="submit" class="btn-salvar">Salvar no Catálogo</button>
     </form>
 {% endblock %}
