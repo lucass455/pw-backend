@@ -1,185 +1,172 @@
-* {
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root{
+    --bg-principal: #0b0e14;
+    --bg-superficie: #151a23;
+    --bg-input: #0f131a;
+    --borda-sutil: #262f3f;
+    --destaque-primario: #6366f1;
+    --destaque-hover: #4f46e5;
+    --ciano-neon: #38bdf8;
+    --texto-principal: #f8fafc;
+    --texto-secundario:#94a3b8;
+    --verde-nota: #10b981;
+    --amarelo-nota: #f59e0b;
+    --vermelho-nota: #ef4444; 
+}
+
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    max-width: 900px;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 20px;
-    background: #1a1a2e;
-    color: #eaeaea;
+    padding: 30px 20px;
+    background-color: var(--bg-principal);
+    background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 49%);
+    color: var(--texto-principal);
+    min-height: 100vh;
 }
 
 .navbar {
-    background: #16213e;
-    padding: 14px 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    display: flex;
-    gap: 20px;
-    border: 1px solid #0f3460;
-}
-
-.navbar a {
-    color: #00d2ff;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.navbar a:hover {
-    text-decoration: underline;
-}
-
-h1 {
-    color: #ffffff;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #0f3460;
-    padding-bottom: 8px;
-}
-
-.barra-busca {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.barra-busca input {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #0f3460;
-    border-radius: 6px;
-    background: #16213e;
-    color: white;
-    font-size: 1em;
-}
-
-.barra-busca button {
-    padding: 10px 20px;
-    background: #e94560;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.barra-busca button:hover {
-    background: #c73650;
-}
-
-.btn-limpar {
-    padding: 10px 15px;
-    background: #533483;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-}
-
-.grade-games {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.card-game {
-    background: #16213e;
-    border: 1px solid #0f3460;
-    border-radius: 8px;
-    padding: 16px;
-    width: calc(33.333% - 10px);
-}
-
-.card-topo {
+    background: rgba(21, 26, 35, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    border-radius: 12px;
+    margin-bottom: 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    border: 1px solid var(--borda-sutil);
+    box-shadow: 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.badge-plataforma {
-    background: #0f3460;
-    color: #00d2ff;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.8em;
-    font-weight: bold;
-}
-
-.card-game h2 {
-    font-size: 1.15em;
-    color: #ffffff;
-    margin-bottom: 5px;
-}
-
-.genero {
-    font-size: 0.9em;
-    color: #a0a0b0;
-}
-
-.nota {
-    padding: 4px 9px;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 0.9em;
-    color: white;
-}
-
-.nota-alta { background: #27ae60; }
-.nota-media { background: #f39c12; }
-.nota-baixa { background: #c0392b; }
-
-.formulario {
-    background: #16213e;
-    padding: 20px;
+.navbar a {
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
     border-radius: 8px;
-    border: 1px solid #0f3460;
-    max-width: 500px;
+    transition: all 0.2s ease;
 }
 
-.campo {
-    margin-bottom: 14px;
+.navbar a:first-child:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ciano-neon);
 }
 
-label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
-    color: #00d2ff;
-}
-
-.formulario input, .formulario select {
-    padding: 10px;
-    width: 100%;
-    background: #1a1a2e;
+.navbar a:last-child {
+    background: var(--destaque-primario);
     color: white;
-    border: 1px solid #0f3460;
-    border-radius: 6px;
-    font-size: 1em;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
 }
 
-.btn-salvar {
-    padding: 12px 20px;
-    width: 100%;
-    background: #27ae60;
+.navbar a:last-child:hover {
+    background: var(--destaque-hover);
+    transform: translateY(-1px);
+}
+
+h1{
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--texto-principal);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1::before{
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 20px;
+    background: linear-gradient(180deg, var(--ciano-neon), var(--destaque-primario));
+}
+
+.barra-busca{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    background: var(--bg-superficie);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--borda-sutil);
+}
+
+.barra-busca input{
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.barra-busca input:focus{
+    outline: none;
+    border-color: var(--ciano-neon);
+}
+
+.barra-busca button{
+    padding: 12px 24px;
+    background: var(--destaque-primario);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.96rem;
     cursor: pointer;
-    font-size: 1em;
-    font-weight: bold;
-    margin-top: 8px;
+    transition: background 0.2, transform 0.15s;
 }
 
-.btn-salvar:hover {
-    background: #219a52;
+.barra-busca button:hover{
+    background: var(--destaque-hover);
+    transform: translateY(-1px);
 }
 
-.vazio {
-    color: #a0a0b0;
-    font-style: italic;
+.btn-limpar{
+    padding: 12px 18px;
+    background: #262f3f;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.btn-limpar:hover{
+    background: #334155;
+    color: white;
+}
+
+.grade-games{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+
+.card-game {
+    background: var(--bg-superficie);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
 }
